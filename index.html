@@ -1,0 +1,380 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>造一份工作 · 一人公司实验</title>
+  <meta name="description" content="不找工作了，用 AI 和一技之长给自己造一份工作。我把搭一人公司的全过程摊开给你看。" />
+  <script async src="https://cdn.jsdelivr.net/npm/@tencent-ai/workbuddy-analytics@latest/lib/analytics.global.js"></script>
+  <style>
+    :root {
+      --paper: #faf8f4;
+      --card: #ffffff;
+      --ink: #1c1917;
+      --ink-soft: #44403c;
+      --muted: #78716c;
+      --line: #e7e2d9;
+      --accent: #c2410c;
+      --accent-soft: #fff1e8;
+      --green: #15803d;
+      --green-soft: #ecfdf3;
+      --radius: 14px;
+      --shadow: 0 1px 2px rgba(28,25,23,.04), 0 8px 28px rgba(28,25,23,.04);
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      background: var(--paper);
+      color: var(--ink);
+      font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Segoe UI", sans-serif;
+      line-height: 1.75;
+      -webkit-font-smoothing: antialiased;
+    }
+    a { color: inherit; text-decoration: none; }
+    .wrap { max-width: 1040px; margin: 0 auto; padding: 0 24px; }
+    .serif { font-family: "Songti SC", "Noto Serif SC", "Source Han Serif SC", "SimSun", Georgia, serif; }
+
+    /* nav */
+    header {
+      position: sticky; top: 0; z-index: 50;
+      background: rgba(250,248,244,.88);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--line);
+    }
+    .nav { display: flex; align-items: center; justify-content: space-between; height: 66px; gap: 16px; }
+    .brand { display: flex; align-items: center; gap: 10px; font-weight: 700; letter-spacing: .02em; font-size: 17px; }
+    .brand-mark {
+      width: 30px; height: 30px; border-radius: 8px; background: var(--ink); color: var(--paper);
+      display: grid; place-items: center; font-size: 15px; font-family: Georgia, serif;
+    }
+    .nav-links { display: flex; gap: 26px; font-size: 14px; color: var(--muted); }
+    .nav-links a:hover { color: var(--ink); }
+    .btn-sm {
+      border: 1px solid var(--ink); border-radius: 999px; padding: 7px 16px;
+      font-size: 13px; font-weight: 600; transition: .2s;
+    }
+    .btn-sm:hover { background: var(--ink); color: var(--paper); }
+
+    /* hero */
+    .hero { padding: 86px 0 64px; }
+    .eyebrow {
+      display: inline-flex; align-items: center; gap: 8px;
+      font-size: 12px; letter-spacing: .12em; color: var(--accent); font-weight: 700;
+      background: var(--accent-soft); border: 1px solid #fbd8c4;
+      padding: 6px 14px; border-radius: 999px;
+    }
+    .dot { width: 6px; height: 6px; border-radius: 50%; background: var(--accent); }
+    h1 {
+      font-size: clamp(34px, 6vw, 58px); line-height: 1.24; letter-spacing: -.02em;
+      margin: 26px 0 18px; font-weight: 700;
+    }
+    h1 em { font-style: normal; color: var(--accent); }
+    .lead { max-width: 660px; font-size: 17px; color: var(--ink-soft); margin: 0 0 32px; }
+    .cta { display: flex; flex-wrap: wrap; gap: 12px; }
+    .btn {
+      display: inline-flex; align-items: center; gap: 8px;
+      padding: 12px 22px; border-radius: 999px; font-size: 14px; font-weight: 600;
+      transition: .2s;
+    }
+    .btn-primary { background: var(--ink); color: var(--paper); }
+    .btn-primary:hover { background: var(--accent); }
+    .btn-ghost { border: 1px solid var(--line); background: var(--card); color: var(--ink); }
+    .btn-ghost:hover { border-color: var(--ink); }
+    .honest { margin-top: 22px; font-size: 13px; color: var(--muted); }
+
+    /* stats */
+    .stats {
+      display: grid; grid-template-columns: repeat(4, 1fr); gap: 1px;
+      background: var(--line); border: 1px solid var(--line); border-radius: var(--radius);
+      overflow: hidden; margin: 8px 0 92px;
+    }
+    .stat { background: var(--card); padding: 22px 24px; }
+    .stat-label { font-size: 12px; color: var(--muted); letter-spacing: .04em; }
+    .stat-value { font-size: 25px; font-weight: 700; margin-top: 4px; line-height: 1.3; }
+    .stat-note { font-size: 12px; color: var(--muted); margin-top: 2px; }
+
+    /* sections */
+    section { padding: 0 0 88px; }
+    .sec-head { display: flex; align-items: baseline; gap: 14px; margin-bottom: 30px; border-bottom: 1px solid var(--line); padding-bottom: 16px; }
+    .sec-num { font-size: 13px; color: var(--accent); font-weight: 700; font-family: Georgia, serif; }
+    h2 { font-size: clamp(23px, 3vw, 30px); margin: 0; letter-spacing: -.01em; }
+    .sec-sub { margin-left: auto; font-size: 13px; color: var(--muted); }
+
+    .grid-4 { display: grid; grid-template-columns: repeat(2, 1fr); gap: 16px; }
+    .card {
+      background: var(--card); border: 1px solid var(--line); border-radius: var(--radius);
+      padding: 26px 28px; box-shadow: var(--shadow); transition: .2s;
+    }
+    .card:hover { border-color: #d6cfc4; transform: translateY(-2px); }
+    .card-tag {
+      display: inline-block; font-size: 11px; font-weight: 700; letter-spacing: .08em;
+      color: var(--accent); background: var(--accent-soft); padding: 4px 10px; border-radius: 6px;
+    }
+    .card h3 { margin: 14px 0 8px; font-size: 19px; }
+    .card p { margin: 0; font-size: 14px; color: var(--muted); }
+    .sample { margin-top: 18px; padding-top: 14px; border-top: 1px dashed var(--line); font-size: 13px; color: var(--ink-soft); }
+    .sample b { color: var(--muted); font-weight: 500; }
+
+    /* timeline */
+    .timeline { position: relative; padding-left: 28px; border-left: 2px solid var(--line); }
+    .entry { position: relative; padding: 0 0 30px 0; }
+    .entry:last-child { padding-bottom: 0; }
+    .entry::before {
+      content: ""; position: absolute; left: -35px; top: 7px;
+      width: 12px; height: 12px; border-radius: 50%;
+      background: var(--card); border: 2px solid var(--accent);
+    }
+    .entry.done::before { background: var(--green); border-color: var(--green); }
+    .entry-meta { display: flex; align-items: center; gap: 10px; font-size: 12px; color: var(--muted); }
+    .badge { padding: 2px 8px; border-radius: 5px; font-size: 11px; font-weight: 600; background: #f2efe9; color: var(--muted); }
+    .badge.done { background: var(--green-soft); color: var(--green); }
+    .entry h3 { margin: 6px 0 4px; font-size: 17px; }
+    .entry p { margin: 0; font-size: 14px; color: var(--ink-soft); }
+
+    /* toolbox */
+    .tool-groups { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+    .tool-box { background: var(--card); border: 1px solid var(--line); border-radius: var(--radius); padding: 22px 24px; }
+    .tool-box h3 { margin: 0 0 14px; font-size: 15px; }
+    .chips { display: flex; flex-wrap: wrap; gap: 8px; }
+    .chip { font-size: 12px; padding: 5px 11px; border-radius: 999px; background: #f5f2ec; color: var(--ink-soft); border: 1px solid var(--line); }
+
+    /* about + contact */
+    .split { display: grid; grid-template-columns: 1.2fr 1fr; gap: 24px; }
+    .panel { background: var(--card); border: 1px solid var(--line); border-radius: var(--radius); padding: 28px 30px; box-shadow: var(--shadow); }
+    .panel h3 { margin: 0 0 14px; font-size: 18px; }
+    .panel p { font-size: 14px; color: var(--ink-soft); margin: 0 0 12px; }
+    .quote {
+      font-size: 18px; line-height: 1.7; padding-left: 16px; border-left: 3px solid var(--accent);
+      margin: 0 0 18px; color: var(--ink);
+    }
+    ul.clean { margin: 0; padding-left: 18px; font-size: 14px; color: var(--ink-soft); }
+    ul.clean li { margin-bottom: 8px; }
+    .platforms { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 16px; }
+    .platform {
+      display: inline-flex; align-items: center; gap: 6px; font-size: 13px; font-weight: 600;
+      padding: 7px 13px; border-radius: 8px; border: 1px solid var(--line); background: var(--paper);
+      transition: .2s;
+    }
+    .platform:hover { border-color: var(--ink); }
+    .platform span { font-size: 11px; color: var(--muted); font-weight: 400; }
+
+    footer {
+      border-top: 1px solid var(--line); padding: 30px 0 44px;
+      font-size: 12px; color: var(--muted);
+    }
+    .foot-row { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 12px; }
+
+    @media (max-width: 760px) {
+      .hero { padding: 56px 0 44px; }
+      .stats { grid-template-columns: repeat(2, 1fr); margin-bottom: 64px; }
+      .grid-4, .tool-groups, .split { grid-template-columns: 1fr; }
+      .nav-links { display: none; }
+      section { padding-bottom: 60px; }
+      .sec-sub { display: none; }
+    }
+  </style>
+</head>
+<body>
+
+<header>
+  <div class="wrap nav">
+    <a class="brand" href="#top"><span class="brand-mark">造</span><span>造一份工作</span></a>
+    <nav class="nav-links">
+      <a href="#columns">栏目</a>
+      <a href="#log">实验日志</a>
+      <a href="#tools">工具箱</a>
+      <a href="#about">关于</a>
+    </nav>
+    <a class="btn-sm" href="#contact">联系我</a>
+  </div>
+</header>
+
+<main id="top">
+  <div class="wrap">
+    <div class="hero">
+      <span class="eyebrow"><span class="dot"></span><span id="hero-week">一人公司实验 · 第 0 周</span></span>
+      <h1 class="serif">不找工作了，<br />用 AI 给自己<em>造一份工作</em>。</h1>
+      <p class="lead">我把从 0 搭一人公司的全过程摊开给你看：试了什么、花了多少、赚没赚到钱、哪里踩了坑。不装导师，只交作业。</p>
+      <div class="cta">
+        <a class="btn btn-primary" href="#log">看实验进度 →</a>
+        <a class="btn btn-ghost" href="#columns">先看四个栏目</a>
+      </div>
+      <p class="honest">我不教你成功，我只帮你先踩坑。所有数字都是真实的，没起来也会照写。</p>
+    </div>
+
+    <div class="stats" id="stats">
+      <div class="stat"><div class="stat-label">实验周数</div><div class="stat-value">第 0 周</div><div class="stat-note">定位已定稿</div></div>
+      <div class="stat"><div class="stat-label">已测路子</div><div class="stat-value">0 个</div><div class="stat-note">本周开工</div></div>
+      <div class="stat"><div class="stat-label">已发内容</div><div class="stat-value">0 条</div><div class="stat-note">第 0 天开篇待拍</div></div>
+      <div class="stat"><div class="stat-label">累计收入</div><div class="stat-value">¥0</div><div class="stat-note">第一笔钱还没来</div></div>
+    </div>
+  </div>
+
+  <div class="wrap">
+    <section id="columns">
+      <div class="sec-head">
+        <span class="sec-num">01</span>
+        <h2 class="serif">四个固定栏目</h2>
+        <span class="sec-sub">每周轮着发，不靠灵感硬撑</span>
+      </div>
+      <div class="grid-4">
+        <div class="card">
+          <span class="card-tag">连载</span>
+          <h3>一人公司第 N 周</h3>
+          <p>每周复盘：这周干了啥、花了多少、卡在哪、想通了什么。连续剧式记录，成不成都有下文。</p>
+          <div class="sample"><b>开篇：</b>一人公司第 0 周：我决定不找工作了</div>
+        </div>
+        <div class="card">
+          <span class="card-tag">实测</span>
+          <h3>先替你当小白鼠</h3>
+          <p>AI 工具、网上赚钱的路子、接单全过程，实测 + 录屏，赚了多少、翻车在哪，全部摊开。</p>
+          <div class="sample"><b>选题：</b>用 AI 帮楼下餐馆做了套菜单海报，收了 XX 元</div>
+        </div>
+        <div class="card">
+          <span class="card-tag">拆解</span>
+          <h3>把大神的话说成人话</h3>
+          <p>把 Dan Koe 这类创作者的方法，翻译成普通人今天就能用的动作，不堆概念、不翻译腔。</p>
+          <div class="sample"><b>选题：</b>「你不需要赛道，你需要一个观点」翻译成人话</div>
+        </div>
+        <div class="card">
+          <span class="card-tag">案例库</span>
+          <h3>别人是怎么跑通的</h3>
+          <p>拆真实的一人公司案例和「日入过万」广告：哪些能抄，哪些是坑，共同点到底是什么。</p>
+          <div class="sample"><b>选题：</b>那些副业广告，我逐条拆给你看</div>
+        </div>
+      </div>
+    </section>
+
+    <section id="log">
+      <div class="sec-head">
+        <span class="sec-num">02</span>
+        <h2 class="serif">实验日志</h2>
+        <span class="sec-sub">这页会比任何简介都诚实</span>
+      </div>
+      <div class="timeline" id="timeline">
+        <div class="entry done">
+          <div class="entry-meta"><span>2026-12-28</span><span class="badge done">已完成</span></div>
+          <h3>定下「造一份工作」这个方向</h3>
+          <p>不找工作，用 AI 和一技之长给自己造一份工作；全过程公开。四个栏目和首批 10 个选题定稿。</p>
+        </div>
+        <div class="entry done">
+          <div class="entry-meta"><span>2026-12-28</span><span class="badge done">已完成</span></div>
+          <h3>写好第 0 天开篇口播稿</h3>
+          <p>约 60 秒，直接交底，不铺垫、不卖惨。接下来拍出来就是第一条内容。</p>
+        </div>
+        <div class="entry done">
+          <div class="entry-meta"><span>2026-12-29</span><span class="badge done">已完成</span></div>
+          <h3>搭好多平台免费发布工具</h3>
+          <p>用 GitHub 开源工具，把抖音、小红书、视频号、公众号的发布流程串起来，零费用。</p>
+        </div>
+        <div class="entry done">
+          <div class="entry-meta"><span>2026-12-30</span><span class="badge done">已完成</span></div>
+          <h3>零成本上线这个个人网站</h3>
+          <p>静态页面，不买域名、不租服务器、不用备案。以后这里就是作品的归档地。</p>
+        </div>
+        <div class="entry">
+          <div class="entry-meta"><span>接下来</span><span class="badge">进行中</span></div>
+          <h3>拍第 0 天，跑第一单定制服务</h3>
+          <p>先让第一笔钱进来，再把它做成可复用的模板。有结果就更新上面的数字。</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="tools">
+      <div class="sec-head">
+        <span class="sec-num">03</span>
+        <h2 class="serif">工具箱</h2>
+        <span class="sec-sub">全是免费或低成本，边用边筛</span>
+      </div>
+      <div class="tool-groups">
+        <div class="tool-box">
+          <h3>写与想</h3>
+          <div class="chips"><span class="chip">DeepSeek</span><span class="chip">Claude</span><span class="chip">Dan Koe 中文笔记</span><span class="chip">HUMAN 3.0</span></div>
+        </div>
+        <div class="tool-box">
+          <h3>做图与剪片</h3>
+          <div class="chips"><span class="chip">即梦</span><span class="chip">可灵</span><span class="chip">豆包</span><span class="chip">剪映</span><span class="chip">Canva</span></div>
+        </div>
+        <div class="tool-box">
+          <h3>发布与建站</h3>
+          <div class="chips"><span class="chip">social-auto-upload</span><span class="chip">Chrome 扩展</span><span class="chip">GitHub Pages</span><span class="chip">Cloudflare Pages</span></div>
+        </div>
+      </div>
+    </section>
+
+    <section id="about">
+      <div class="sec-head">
+        <span class="sec-num">04</span>
+        <h2 class="serif">关于这个实验</h2>
+        <span class="sec-sub">三条原则，长期不改</span>
+      </div>
+      <div class="split">
+        <div class="panel">
+          <h3>我是谁</h3>
+          <p class="quote serif">「我也不确定，但我先试试。」</p>
+          <p>暂时没工作，决定不再投简历，用 AI 和一技之长给自己造一份工作。不是导师，也不卖课，是替你先踩坑的实验员。</p>
+          <ul class="clean">
+            <li><b>全部公开</b>：收入、失败、卡点都写下来，不挑好看的写。</li>
+            <li><b>只讲自己验证过的</b>：没试过的东西不推荐，不承诺「稳赚」「爆款」。</li>
+            <li><b>慢慢攒资产</b>：平台号是获客，这里和公众号才是能留给自己的东西。</li>
+          </ul>
+        </div>
+        <div class="panel" id="contact">
+          <h3>找我 / 合作</h3>
+          <p>目前接少量<strong>窄口径定制</strong>：帮本地小商家用 AI 做菜单海报、活动图和朋友圈文案，按包月交付。</p>
+          <p>写清交付数量与「含 2 次修改」，先收定金，不承诺爆款。有需求可以直接在下面平台私信我。</p>
+          <div class="platforms" id="platforms">
+            <a class="platform" href="#" data-key="douyin">抖音 <span>待填主页</span></a>
+            <a class="platform" href="#" data-key="xhs">小红书 <span>待填主页</span></a>
+            <a class="platform" href="#" data-key="sph">视频号 <span>待填主页</span></a>
+            <a class="platform" href="#" data-key="gzh">公众号 <span>待填主页</span></a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </div>
+</main>
+
+<footer>
+  <div class="wrap foot-row">
+    <span>造一份工作 · 一人公司实验</span>
+    <span>纯静态页面 · 零成本运行 · 内容持续更新中</span>
+  </div>
+</footer>
+
+<script>
+/* =========================================================
+   只改这里就能更新网站，不用碰上面的代码：
+   1. week：当前实验周数
+   2. stats：四个数字（建议每周如实更新一次）
+   3. platforms：各平台主页链接（填好后会覆盖「待填主页」）
+   ========================================================= */
+const SITE = {
+  week: 0,
+  stats: [
+    { label: "实验周数", value: "第 0 周", note: "定位已定稿" },
+    { label: "已测路子", value: "0 个", note: "本周开工" },
+    { label: "已发内容", value: "0 条", note: "第 0 天开篇待拍" },
+    { label: "累计收入", value: "¥0", note: "第一笔钱还没来" }
+  ],
+  platforms: {
+    douyin: { url: "", label: "待填主页" },
+    xhs:    { url: "", label: "待填主页" },
+    sph:    { url: "", label: "待填主页" },
+    gzh:    { url: "", label: "待填主页" }
+  }
+};
+
+document.getElementById("hero-week").textContent = "一人公司实验 · 第 " + SITE.week + " 周";
+document.getElementById("stats").innerHTML = SITE.stats.map(s =>
+  '<div class="stat"><div class="stat-label">' + s.label + '</div><div class="stat-value">' +
+  s.value + '</div><div class="stat-note">' + s.note + '</div></div>'
+).join("");
+document.querySelectorAll("#platforms .platform").forEach(el => {
+  const cfg = SITE.platforms[el.dataset.key];
+  if (cfg && cfg.url) { el.href = cfg.url; el.querySelector("span").textContent = cfg.label; }
+});
+</script>
+</body>
+</html>
