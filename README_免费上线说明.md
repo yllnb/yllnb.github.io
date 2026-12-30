@@ -1,7 +1,13 @@
 # 零成本个人网站 · 使用与上线说明
 
 > 站点定位：造一份工作 · 一人公司实验
+> 线上地址：**https://yllnb.github.io/**（GitHub Pages，海外免费托管，¥0 / 免备案）
+> 仓库：`github.com/yllnb/yllnb.github.io`
 > 文件：`index.html`（单文件静态站，无依赖、无后台、无数据库）
+
+## 已经上线了，以后怎么更新
+
+改完 `index.html` 后，双击 `deploy.bat`（或运行 `python deploy.py`），会自动提交并推送到 GitHub，约 1 分钟后线上生效。
 
 ## 先回答：「海外网站要钱吗」
 
